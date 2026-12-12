@@ -4,7 +4,7 @@ This server supports both **hosted Streamable HTTP + OAuth** and a **zero-depend
 
 ## Option A: Local stdio (recommended for Cline)
 
-1. Ask the user for their `TRADYTICS_API_KEY` (they can copy a free key at https://tradytics.com/developer/keys with no credit card required).
+1. Have the user set `TRADYTICS_API_KEY` locally with a key from https://tradytics.com/developer/keys. Keep it out of chat and version control.
 2. Add this entry to the MCP settings JSON (`cline_mcp_settings.json` or equivalent):
 
 ```json
@@ -53,4 +53,4 @@ If the client supports Streamable HTTP and MCP OAuth 2.1:
 
 ## Verify Installation
 
-Call `find_symbol` with `query: "Nvidia"` or `get_quotes` with `symbol: "NVDA"` to confirm connectivity.
+Call `find_symbol` with `query: "Nvidia"` or `get_market` with `view: "indices"` to confirm connectivity.

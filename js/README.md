@@ -4,7 +4,7 @@
 
 # Tradytics MCP Server
 
-The official Model Context Protocol (MCP) server for [Tradytics](https://tradytics.com): US stock quotes and bars, stitched options flow, options chains, dealer gamma/vanna/charm, ranked dark pool prints, stock perpetuals, fundamentals, SEC filings with semantic passage search, earnings transcripts, insider/13F/Congress disclosures, and Kalshi/Polymarket prediction markets. Zero dependencies.
+The official Model Context Protocol (MCP) server for [Tradytics](https://tradytics.com): smart-aggregated options flow, options contract analytics, dealer gamma/vanna/charm, dark pool flow and levels, stock technicals, headline indices, breadth and sectors, 24/7 stock perpetuals (markets, prints, live positioning and wallets), brokerage-verified Crowd positioning, fundamentals, SEC filings with semantic passage search, earnings transcripts, insider/13F/Congress disclosures and copy portfolios, Signals and market regime, and Kalshi/Polymarket prediction markets. Zero dependencies.
 
 [![npm](https://img.shields.io/npm/v/tradytics-mcp?color=168eff&label=npm)](https://www.npmjs.com/package/tradytics-mcp)
 [![PyPI](https://img.shields.io/pypi/v/tradytics-mcp?color=168eff&label=pypi)](https://pypi.org/project/tradytics-mcp/)
@@ -24,11 +24,11 @@ TRADYTICS_API_KEY="tdy_..." uvx tradytics-mcp
 
 ## What your agent gets
 
-- **Options flow and chains**: full OPRA tape stitched into sweeps, blocks and splits with inferred trade side, plus live chains, contract bars, open interest and implied volatility.
+- **Options flow and contracts**: smart-aggregated multi-fill sweeps and splits with inferred trade side, moneyness and midpoint valuation, plus contract screening by open interest, Greeks, expirations and implied volatility.
 - **Dealer positioning**: pre-computed gamma, delta, vanna and charm by strike and expiry, with gamma flip, call wall and put wall.
-- **Dark pools**: block and off-exchange prints ranked against each stock's rolling 12 months, plus key institutional price levels.
-- **Fundamentals and SEC filings**: income statements, balance sheets, cash flows, revenue segments, KPIs, earnings call transcripts, Form 4 insiders, 13F institutions, Congress trades, and semantic passage search across 10-K/10-Q/8-K filings with EDGAR links.
-- **Equities, perpetuals and probabilities**: US quotes and bars, full-market screener, flow signals, 24/7 stock perpetuals, and Kalshi/Polymarket finance probabilities.
+- **Dark pools**: intraday [block flow](https://tradytics.com/docs/darkpool), institutional price levels, SPY and QQQ reversals, and daily totals with 12-month ranks.
+- **Fundamentals, smart money and SEC filings**: income statements, balance sheets, cash flows, revenue segments, KPIs, earnings call transcripts, Form 4 insiders, 13F institutions, tracked hedge fund and Congress copy portfolios, brokerage-verified Crowd positioning and top traders, and semantic passage search across 10-K/10-Q/8-K filings with EDGAR links.
+- **Equities, perpetuals and probabilities**: derived technicals, short interest, headline indices, breadth, sectors, full-market screener, flow signals and market regime, 24/7 stock perpetuals (markets, prints, live positioning and wallet profiles), and Kalshi/Polymarket finance probabilities.
 
 ## Quickstart
 
@@ -85,25 +85,25 @@ Recommended for **Claude Desktop**, **Cline**, **Windsurf**, Docker containers, 
 
 Once connected, ask your assistant:
 
-- *"Pull NVDA's largest opening options flow orders today, its dealer gamma flip and call/put walls, and top ranked dark pool levels."*
+- *"Pull NVDA's largest opening options flow orders today, its dealer gamma flip and call/put walls, and dark pool levels by notional."*
 - *"Search Apple's latest 10-K for supply chain risks and compare its last four quarters of revenue segments."*
 - *"Check SPY 0DTE dealer positioning and compare Kalshi/Polymarket S&P 500 probabilities against the options expected move."*
 
 ## Available tools
 
 <details>
-<summary>Every tool exposed by the server (synced automatically from tradytics.com/mcp)</summary>
+<summary>Tool directory by scope</summary>
 
 | Scope | Tools |
 | :--- | :--- |
 | **Options** | `get_options_flow`, `get_flow_summary`, `get_option_contracts`, `get_dealer_positioning`, `get_volatility` |
 | **Dark pool** | `get_dark_pool` |
-| **Perpetuals** | `get_perp_markets`, `get_perp_prints` |
-| **Equities & market** | `get_quotes`, `get_price_bars`, `get_stock_snapshot`, `get_stock_data`, `get_market`, `get_calendar`, `get_news`, `get_insights` |
-| **Fundamentals & SEC** | `get_fundamentals`, `get_transcripts`, `get_filings`, `get_disclosures`, `get_kpis` |
+| **Perpetuals** | `get_perp_markets`, `get_perp_prints`, `get_perp_positioning`, `get_perp_wallets` |
+| **Equities & market** | `get_stock_data`, `get_market`, `get_calendar`, `get_news`, `get_insights` |
+| **Fundamentals, SEC & Crowd** | `get_fundamentals`, `get_transcripts`, `get_filings`, `get_disclosures`, `get_crowd`, `get_kpis` |
 | **Screener & signals** | `screen_stocks`, `get_screener_fields`, `get_signals`, `get_signal_performance` |
 | **Probabilities & fund** | `get_probabilities`, `get_ai_fund` |
-| **Account & utilities** | `get_my_portfolio`, `get_my_backtests`, `get_my_dashboards`, `get_my_watchlists`, `find_symbol` |
+| **Account & utilities** | `get_my_portfolio`, `get_my_backtests`, `get_my_dashboards`, `get_my_watchlists`, `find_symbol`, `report_feedback` |
 
 </details>
 
