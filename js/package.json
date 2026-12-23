@@ -1,7 +1,7 @@
 {
   "name": "tradytics-mcp",
-  "version": "0.1.7",
-  "description": "MCP server for US stock market data: options flow, dark pool flow and levels, dealer gamma, stock perpetuals, Crowd positioning, fundamentals, SEC filings, hedge fund and Congress portfolios, and prediction markets via Tradytics.",
+  "version": "0.1.10",
+  "description": "MCP server for US stock market data: options flow, live OPRA chains, live FMV stock quotes and bars, dark pool flow and levels, dealer gamma, stock perpetuals, Crowd positioning, fundamentals, SEC filings, hedge fund and Congress portfolios, AI Trading Arena, and prediction markets via Tradytics.",
   "type": "module",
   "bin": {
     "tradytics-mcp": "./bin/tradytics-mcp.js"
@@ -36,6 +36,7 @@
     "fundamentals",
     "earnings-transcripts",
     "prediction-markets",
+    "ai-trading-arena",
     "market-data",
     "finance",
     "trading",

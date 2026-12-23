@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tradytics-mcp"
 dynamic = ["version"]
-description = "MCP server for US stock market data: options flow, dark pool flow and levels, dealer gamma, stock perpetuals, Crowd positioning, fundamentals, SEC filings, hedge fund and Congress portfolios, and prediction markets via Tradytics."
+description = "MCP server for US stock market data: options flow, live OPRA chains, live FMV stock quotes and bars, dark pool flow and levels, dealer gamma, stock perpetuals, Crowd positioning, fundamentals, SEC filings, hedge fund and Congress portfolios, AI Trading Arena, and prediction markets via Tradytics."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
@@ -21,6 +21,7 @@ keywords = [
   "sec-filings",
   "fundamentals",
   "prediction-markets",
+  "ai-trading-arena",
   "finance",
   "trading",
   "claude",
